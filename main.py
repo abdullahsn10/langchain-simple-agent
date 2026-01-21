@@ -1,5 +1,6 @@
 from langchain.agents import create_agent
-from llm import model, system_prompt
+from llm import init_openai_model
+from prompt_provider import get_calculator_system_prompt
 from tools import add, subtract, multiply, divide
 
 def _create_calculator_agent():
@@ -10,6 +11,8 @@ def _create_calculator_agent():
     Returns:
         An agent configured with calculator tools.
     """
+    model = init_openai_model()
+    system_prompt = get_calculator_system_prompt()
     agent = create_agent(
         model,
         tools=[add, multiply, subtract, divide],
